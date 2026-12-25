@@ -9,12 +9,36 @@ public class Main {
         tickets.offer("TKT-002: Payment Failed");
         tickets.offer("TKT-003: Account Blocked");
 
-        for(int i = 0 ; i < tickets.size() ; i++) {
-            System.out.println("Pending Tickets: " + tickets);
+        System.out.println("Initial Queue: " + tickets);
 
-            System.out.println("Resolving: " + tickets.poll());
-    
-            System.out.println("Remaining Tickets: " + tickets);
+        resolveTicket(tickets);
+
+        escalateTicket(tickets);
+        
+        System.out.println("Remaining Tickets: " + tickets);
+        
+    }
+
+    public static void resolveTicket(Queue<String> tickets) {
+        if(tickets.isEmpty()) {
+            System.out.println("No Pending Tickets");
+            return;
         }
+        String ticket = tickets.poll();
+
+        System.out.println("Resolved: " + ticket);
+    }
+
+    public static void escalateTicket(Queue<String> tickets) {
+        if(tickets.isEmpty()) {
+            System.out.println("No tickets to escalate");
+            return;
+        }
+
+        String ticket = tickets.poll();
+        tickets.offer(ticket);
+
+        System.out.println("Moved to Back: " + ticket);
+
     }
 }
